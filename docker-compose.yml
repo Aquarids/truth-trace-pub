@@ -1,0 +1,23 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: service/backend/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - data:/app/output
+
+  frontend:
+    build:
+      context: .
+      dockerfile: service/frontend/Dockerfile
+    ports:
+      - "${TRUTHTRACE_BIND_ADDRESS:-127.0.0.1}:${TRUTHTRACE_PORT:-5173}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  data:

@@ -1,0 +1,9 @@
+services:
+  backend:
+    volumes:
+      - type: bind
+        source: ./exp/attack
+        target: /app/exp/attack
+        read_only: true
+        bind:
+          create_host_path: false
